@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hệ thống đặt lịch dịch vụ tiện ích, tìm kiếm và đăng ký các dịch vụ xe ôm, làm vườn, sửa xe, gia sư và nhiều công việc khác.">
+    <title>Dịch Vụ Nhanh - Đặt Lịch & Đăng Ký Dịch Vụ</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Header & Navigation -->
+        <header class="app-header">
+            <div class="logo">
+                <a href="#home" id="logo-link">
+                    <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+                    <span class="logo-text">SERVICE.CO</span>
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="#home" class="nav-item active" id="nav-home">
+                    <i class="fa-solid fa-magnifying-glass"></i> Trang Chủ
+                </a>
+                <a href="#register" class="nav-item" id="nav-register">
+                    <i class="fa-solid fa-file-signature"></i> Đăng Ký Dịch Vụ
+                </a>
+                <a href="#admin" class="nav-item" id="nav-admin">
+                    <i class="fa-solid fa-user-shield"></i> Admin
+                </a>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- 1. HOME VIEW -->
+            <section id="view-home" class="view-section active">
+                <div class="hero-section">
+                    <span class="badge">Đa dạng & Tiện lợi</span>
+                    <h1>Tìm Kiếm Dịch Vụ Đáng Tin Cậy</h1>
+                    <p>Kết nối trực tiếp với những người cung cấp dịch vụ xe ôm, làm vườn, sửa xe, gia sư và nhiều công việc thủ công khác gần bạn.</p>
+                </div>
+
+                <!-- Job Filter Area -->
+                <div class="filter-wrapper">
+                    <div class="filter-header">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Lọc theo loại công việc:</span>
+                    </div>
+                    <div class="job-tags" id="job-tags-container">
+                        <!-- Dynamic Job Tags will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Active Service Providers Grid -->
+                <div class="providers-container">
+                    <div class="section-title-wrapper">
+                        <h2 class="section-title">Danh sách người cung cấp dịch vụ</h2>
+                        <span class="results-count" id="results-count">0 kết quả</span>
+                    </div>
+                    <div class="providers-grid" id="providers-grid">
+                        <!-- Dynamic Provider Cards will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. REGISTER VIEW -->
+            <section id="view-register" class="view-section">
+                <div class="form-container">
+                    <div class="form-header">
+                        <i class="fa-solid fa-file-contract form-icon"></i>
+                        <h2>Đăng Ký Làm Người Cung Cấp Dịch Vụ</h2>
+                        <p>Điền thông tin của bạn bên dưới để tiếp cận hàng ngàn khách hàng. Hồ sơ sẽ hiển thị ngay sau khi được Admin duyệt.</p>
+                    </div>
+                    
+                    <form id="register-form" autocomplete="off">
+                        <div class="form-group">
+                            <label for="reg-name"><i class="fa-regular fa-user"></i> Họ và Tên</label>
+                            <input type="text" id="reg-name" required placeholder="Ví dụ: Nguyễn Văn Trung">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-job"><i class="fa-solid fa-screwdriver-wrench"></i> Chọn Loại Công Việc</label>
+                            <div class="select-wrapper">
+                                <select id="reg-job" required>
+                                    <option value="" disabled selected>Chọn loại dịch vụ...</option>
+                                    <option value="Xe ôm">Xe ôm</option>
+                                    <option value="Làm vườn">Làm vườn</option>
+                                    <option value="Sửa xe">Sửa xe</option>
+                                    <option value="Sửa chữa">Sửa chữa</option>
+                                    <option value="Lắp đặt điều hòa">Lắp đặt điều hòa</option>
+                                    <option value="Gia sư">Gia sư</option>
+                                    <option value="Khác">Khác (Tự nhập công việc mới)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group hidden" id="custom-job-group">
+                            <label for="reg-custom-job"><i class="fa-solid fa-pencil"></i> Nhập Tên Công Việc Khác</label>
+                            <input type="text" id="reg-custom-job" placeholder="Ví dụ: Giúp việc nhà, Phụ hồ...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-phone"><i class="fa-solid fa-phone"></i> Số Điện Thoại</label>
+                            <input type="tel" id="reg-phone" required placeholder="Ví dụ: 0912345678" pattern="[0-9]{10}">
+                            <small class="form-hint">Số điện thoại gồm 10 chữ số để khách hàng liên hệ trực tiếp.</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fa-solid fa-paper-plane"></i> Gửi Yêu Cầu Đăng Ký
+                        </button>
+                    </form>
+
+                    <!-- Success Alert Modal Overlay inside registration view -->
+                    <div id="success-overlay" class="overlay hidden">
+                        <div class="modal">
+                            <i class="fa-regular fa-circle-check success-icon"></i>
+                            <h3>Đăng Ký Thành Công!</h3>
+                            <p>Thông tin đăng ký dịch vụ của bạn đã được gửi thành công. Hãy đợi Admin kiểm tra và duyệt yêu cầu của bạn trước khi hiển thị công khai.</p>
+                            <button type="button" class="btn btn-primary" id="btn-close-success">Đóng</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. ADMIN VIEW -->
+            <section id="view-admin" class="view-section">
+                <!-- Admin Login Form -->
+                <div class="form-container" id="admin-login-container">
+                    <div class="form-header">
+                        <i class="fa-solid fa-lock form-icon"></i>
+                        <h2>Trang Quản Trị Viên</h2>
+                        <p>Đăng nhập bằng tài khoản quản trị để kiểm duyệt yêu cầu và quản lý danh sách dịch vụ.</p>
+                    </div>
+                    <form id="admin-login-form" autocomplete="off">
+                        <div class="form-group">
+                            <label for="admin-username"><i class="fa-regular fa-user"></i> Tài khoản</label>
+                            <input type="text" id="admin-username" required placeholder="Nhập tài khoản admin">
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-password"><i class="fa-solid fa-key"></i> Mật khẩu</label>
+                            <input type="password" id="admin-password" required placeholder="Nhập mật khẩu admin">
+                        </div>
+                        <div id="login-error-msg" class="error-text hidden">Tài khoản hoặc mật khẩu không chính xác!</div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fa-solid fa-right-to-bracket"></i> Đăng Nhập
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Admin Dashboard (Hidden initially) -->
+                <div class="admin-dashboard hidden" id="admin-dashboard">
+                    <div class="dashboard-header">
+                        <div class="admin-info">
+                            <i class="fa-solid fa-user-gear"></i>
+                            <div>
+                                <h3>Hệ Thống Quản Trị</h3>
+                                <p class="admin-status">Xin chào, <strong>Admin</strong></p>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-sm" id="btn-admin-logout">
+                            <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+                        </button>
+                    </div>
+
+                    <!-- Dashboard Tabs -->
+                    <div class="admin-tabs">
+                        <button class="admin-tab active" id="tab-pending">
+                            <i class="fa-solid fa-clock-rotate-left"></i> Chờ Duyệt <span class="badge badge-count" id="pending-badge">0</span>
+                        </button>
+                        <button class="admin-tab" id="tab-active">
+                            <i class="fa-solid fa-circle-check"></i> Đang Hoạt Động <span class="badge badge-count" id="active-badge">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Sub-view 1: Pending Requests -->
+                    <div class="admin-tab-content active" id="content-pending">
+                        <div class="card-list-wrapper">
+                            <div class="list-header">
+                                <h4>Yêu cầu đăng ký mới cần duyệt</h4>
+                            </div>
+                            <div class="list-body" id="pending-list">
+                                <!-- Dynamic pending items will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-view 2: Active Services Management -->
+                    <div class="admin-tab-content" id="content-active">
+                        <div class="card-list-wrapper">
+                            <div class="list-header header-with-btn">
+                                <h4>Danh sách dịch vụ đang hiển thị</h4>
+                                <button class="btn btn-primary btn-sm" id="btn-add-provider-modal">
+                                    <i class="fa-solid fa-plus"></i> Thêm Người Cung Cấp
+                                </button>
+                            </div>
+                            <div class="list-body" id="active-list">
+                                <!-- Dynamic active items will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 SERVICE.CO. Thiết kế tối giản đen, trắng, xám.</p>
+        </footer>
+    </div>
+
+    <!-- MODAL FOR ADDING/EDITING SERVICES BY ADMIN -->
+    <div id="provider-modal" class="overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Thêm Dịch Vụ Mới</h3>
+                <button type="button" class="btn-close" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="provider-modal-form" autocomplete="off">
+                <input type="hidden" id="modal-provider-id">
+                
+                <div class="form-group">
+                    <label for="modal-name"><i class="fa-regular fa-user"></i> Họ và Tên</label>
+                    <input type="text" id="modal-name" required placeholder="Nhập tên người cung cấp">
+                </div>
+
+                <div class="form-group">
+                    <label for="modal-job"><i class="fa-solid fa-screwdriver-wrench"></i> Loại Công Việc</label>
+                    <div class="select-wrapper">
+                        <select id="modal-job" required>
+                            <option value="" disabled selected>Chọn loại dịch vụ...</option>
+                            <option value="Xe ôm">Xe ôm</option>
+                            <option value="Làm vườn">Làm vườn</option>
+                            <option value="Sửa xe">Sửa xe</option>
+                            <option value="Sửa chữa">Sửa chữa</option>
+                            <option value="Lắp đặt điều hòa">Lắp đặt điều hòa</option>
+                            <option value="Gia sư">Gia sư</option>
+                            <option value="Khác">Khác (Tự nhập công việc mới)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group hidden" id="modal-custom-job-group">
+                    <label for="modal-custom-job"><i class="fa-solid fa-pencil"></i> Nhập Tên Công Việc Khác</label>
+                    <input type="text" id="modal-custom-job" placeholder="Nhập công việc khác">
+                </div>
+
+                <div class="form-group">
+                    <label for="modal-phone"><i class="fa-solid fa-phone"></i> Số Điện Thoại</label>
+                    <input type="tel" id="modal-phone" required placeholder="Ví dụ: 0912345678" pattern="[0-9]{10}">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="btn-cancel-modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-modal">Lưu Thay Đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
